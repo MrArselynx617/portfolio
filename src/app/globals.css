@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* PCB palette: solder mask, copper, silkscreen */
+:root,
+[data-theme="dark"] {
+  --mask: #0c3a2f;
+  --mask-deep: #072a21;
+  --mask-raised: #114636;
+  --copper: #d6a052;
+  --copper-dim: #8a6a3a;
+  --silk: #eef0e6;
+  --silk-dim: #a9bdb2;
+  --trace: #1f5a48;
+  --line: rgba(238, 240, 230, 0.14);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --mask: #e9efe9;
+  --mask-deep: #dde6df;
+  --mask-raised: #f5f8f4;
+  --copper: #a2611f;
+  --copper-dim: #c9a273;
+  --silk: #0d2c23;
+  --silk-dim: #4b6a5d;
+  --trace: #c3d4c8;
+  --line: rgba(13, 44, 35, 0.14);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-mask: var(--mask);
+  --color-mask-deep: var(--mask-deep);
+  --color-mask-raised: var(--mask-raised);
+  --color-copper: var(--copper);
+  --color-copper-dim: var(--copper-dim);
+  --color-silk: var(--silk);
+  --color-silk-dim: var(--silk-dim);
+  --color-trace: var(--trace);
+  --color-line: var(--line);
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--mask);
+  color: var(--silk);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::selection {
+  background: var(--copper);
+  color: var(--mask-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* faint copper-pour grid behind everything */
+.board {
+  background-image: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* hero trace draw-in */
+.trace-path {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: route 1.6s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation-delay: var(--delay);
+}
+@keyframes route {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.trace-via {
+  opacity: 0;
+  animation: via-in 0.3s ease-out forwards;
+  animation-delay: var(--delay);
+}
+@keyframes via-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .trace-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .trace-via {
+    animation: none;
+    opacity: 1;
+  }
+}
